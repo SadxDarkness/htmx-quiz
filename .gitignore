@@ -1,0 +1,48 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/src/generated/prisma
+
+# Логи
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Кеш и директории сборки
+dist/
+build/
+.cache/
+.parcel-cache/
+.coverage/
+.nyc_output/
+coverage/
+
+# Директории загрузок и временных файлов
+uploads/
+temp/
+tmp/
+session-data/
+
+# OS и редакторы
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# VS Code и другие IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Docker (если используете)
+docker-compose.override.yml
+
+# Тесты и отчеты
+test/
+tests/
+*.test.ts
+*.spec.ts
