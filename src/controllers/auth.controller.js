@@ -22,8 +22,9 @@ const register = async (req, res) => {
     });
 
   } catch (error) {
+    console.error('Register error:', error.message);
     return res.status(400).render('partials/auth-error', {
-      error: error.message || 'Ошибка регистрации'
+      error: 'Не удалось зарегистрировать. Попробуйте позже.'
     });
   }
 };
@@ -49,8 +50,9 @@ const login = async (req, res) => {
     });
 
   } catch (error) {
+    console.error('Login error:', error.message);
     return res.status(200).render('partials/auth-error', {
-      error: error.message || 'Ошибка входа'
+      error: 'Неверный email или пароль'
     });
   }
 };

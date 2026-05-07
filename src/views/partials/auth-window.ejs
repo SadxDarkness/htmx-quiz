@@ -1,79 +1,69 @@
-<div class="window" style="width: 360px; margin: 40px;">
-  <div class="title-bar">
-    <div class="title-bar-text">Authorization</div>
-  </div>
+<div id="auth-result" style="margin-bottom: 16px;"></div>
 
-  <div class="window-body">
-    
-    <div id="auth-result" style="margin-bottom: 16px;"></div>
+<fieldset style="margin-bottom: 16px;">
+  <legend>Login</legend>
 
-    <fieldset style="margin-bottom: 16px;">
-      <legend>Login</legend>
+  <form
+    hx-post="/auth/login"
+    hx-target="#auth-result"
+    hx-swap="innerHTML"
+  >
+    <div style="margin-bottom: 8px;">
+      <label for="login-email">Email</label>
+      <input
+        id="login-email"
+        type="email"
+        name="email"
+        style="width: 100%;"
+        required
+      />
+    </div>
 
-      <form
-        hx-post="/auth/login"
-        hx-target="#auth-result"
-        hx-swap="innerHTML"
-      >
-        <div style="margin-bottom: 8px;">
-          <label for="login-email">Email</label>
-          <input
-            id="login-email"
-            type="email"
-            name="email"
-            style="width: 100%;"
-            required
-          />
-        </div>
+    <div style="margin-bottom: 12px;">
+      <label for="login-password">Password</label>
+      <input
+        id="login-password"
+        type="password"
+        name="password"
+        style="width: 100%;"
+        required
+      />
+    </div>
 
-        <div style="margin-bottom: 12px;">
-          <label for="login-password">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            name="password"
-            style="width: 100%;"
-            required
-          />
-        </div>
+    <button type="submit">Login</button>
+  </form>
+</fieldset>
 
-        <button type="submit">Login</button>
-      </form>
-    </fieldset>
+<fieldset>
+  <legend>Register</legend>
 
-    <fieldset>
-      <legend>Register</legend>
+  <form
+    hx-post="/auth/register"
+    hx-target="#auth-result"
+    hx-swap="innerHTML"
+  >
+    <div style="margin-bottom: 8px;">
+      <label for="register-email">Email</label>
+      <input
+        id="register-email"
+        type="email"
+        name="email"
+        style="width: 100%;"
+        required
+      />
+    </div>
 
-      <form
-        hx-post="/auth/register"
-        hx-target="#auth-result"
-        hx-swap="innerHTML"
-      >
-        <div style="margin-bottom: 8px;">
-          <label for="register-email">Email</label>
-          <input
-            id="register-email"
-            type="email"
-            name="email"
-            style="width: 100%;"
-            required
-          />
-        </div>
+    <div style="margin-bottom: 12px;">
+      <label for="register-password">Password</label>
+      <input
+        id="register-password"
+        type="password"
+        name="password"
+        style="width: 100%;"
+        required
+      />
+    </div>
 
-        <div style="margin-bottom: 12px;">
-          <label for="register-password">Password</label>
-          <input
-            id="register-password"
-            type="password"
-            name="password"
-            style="width: 100%;"
-            required
-          />
-        </div>
-
-        <button type="submit">Register</button>
-      </form>
-    </fieldset>
-
-  </div>
-</div>
+    <button type="submit">Register</button>
+  </form>
+</fieldset>
