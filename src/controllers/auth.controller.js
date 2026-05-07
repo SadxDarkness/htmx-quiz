@@ -1,6 +1,9 @@
-const express = require("express");
 const authService = require('../services/auth.service');
-const createJWT = require('../services/auth.service')
+
+
+const getAuthWindow = (req, res) => {
+  res.render('partials/auth-window');
+};
 
 const register = async (req, res) => {
   const { email, password } = req.body;
@@ -12,7 +15,7 @@ const register = async (req, res) => {
   }
 
   try {
-    const user = await authService.register(email, password);
+    await authService.register(email, password);
 
     return res.status(201).render('partials/auth-success', {
       message: 'Регистрация успешна',
@@ -35,11 +38,10 @@ const login = async (req, res) => {
   }
 
   try {
-    const { user, token } = await authService.login(email, password);
+    const { token } = await authService.login(email, password);
 
     res.cookie('token', token, {
       httpOnly: true,
-      // secure: true (в проде)
     });
 
     return res.status(200).render('partials/auth-success', {
@@ -47,7 +49,7 @@ const login = async (req, res) => {
     });
 
   } catch (error) {
-    return res.status(400).render('partials/auth-error', {
+    return res.status(200).render('partials/auth-error', {
       error: error.message || 'Ошибка входа'
     });
   }
@@ -55,5 +57,6 @@ const login = async (req, res) => {
 
 module.exports = {
   register,
-  login
+  login,
+  getAuthWindow
 };

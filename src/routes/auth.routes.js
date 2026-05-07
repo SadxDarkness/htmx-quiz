@@ -1,14 +1,15 @@
-const express = require('express')
-const router = express.Router()
+const express = require('express');
+const router = express.Router();
 
-router.get('/window', (req, res) => {
-  res.send('htmx window')
-})
+const authController = require('../controllers/auth.controller');
 
-router.post('/login', (req, res) => {
-    res.send('call auth logic and middleware')
-})
+// окно (HTMX)
+router.get('/window', authController.getAuthWindow);
 
-router.post('/register', (req, res) => {
-    res.send('call reg logic and middleware')
-})
+// логин
+router.post('/login', authController.login);
+
+// регистрация
+router.post('/register', authController.register);
+
+module.exports = router;

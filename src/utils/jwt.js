@@ -11,4 +11,8 @@ const createJWT = (userId) => {
     return token;
 };
 
-module.exports = createJWT;
+const verifyJWT = (token) => {
+  return jwt.verify(token, process.env.JWT_SECRET);
+};
+
+module.exports = { createJWT, verifyJWT };

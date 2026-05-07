@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="stylesheet" href="https://unpkg.com/98.css" />
+
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+
+<body>
+
+  <div id="desktop">
+
+    <button 
+      hx-get="/auth/window"
+      hx-target="#desktop"
+      hx-swap="beforeend"
+    >
+      Открыть auth
+    </button>
+
+  </div>
+
+</body>
+</html>

@@ -10,18 +10,24 @@ const login = async (email, password) => {
   });
 
   if (!user) {
-    throw new Error('Пользователь не найден');
+    throw new Error('"Неверный email или пароль"');
   }
 
   const isMatch = await bcrypt.compare(password, user.password);
 
   if (!isMatch) {
-    throw new Error('Неверный пароль');
+    throw new Error('"Неверный email или пароль"');
   }
 
   const token = createJWT(user.id);
 
-  return { user, token };
+  return {
+    user: {
+      id: user.id,
+      email: user.email
+    },
+    token
+  };
 };
 
 const register = async (email, password) => {
