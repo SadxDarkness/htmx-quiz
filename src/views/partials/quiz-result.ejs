@@ -1,0 +1,30 @@
+<div class="quiz-panel">
+  <fieldset>
+    <legend>Результат</legend>
+    <p style="margin: 0 0 8px;"><strong><%= quiz.title %></strong></p>
+    <p style="margin: 0 0 12px;">
+      Правильных ответов: <strong><%= score %></strong> из <strong><%= total %></strong>
+    </p>
+    <% const percent = Math.round((score / total) * 100); %>
+    <p style="margin: 0;"><%= percent %>%</p>
+  </fieldset>
+
+  <div style="margin-top: 12px; display: flex; gap: 8px;">
+    <button
+      type="button"
+      hx-get="/quiz/play/<%= quiz.slug %>"
+      hx-target="closest .window-body"
+      hx-swap="innerHTML"
+    >
+      Пройти снова
+    </button>
+    <button
+      type="button"
+      hx-get="/quiz/folder"
+      hx-target="closest .window-body"
+      hx-swap="innerHTML"
+    >
+      ← К списку
+    </button>
+  </div>
+</div>

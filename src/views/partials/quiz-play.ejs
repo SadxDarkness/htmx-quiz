@@ -1,0 +1,45 @@
+<div class="quiz-panel">
+  <p style="margin: 0 0 8px; font-size: 12px;">
+    <%= quiz.title %> — вопрос <%= questionIndex + 1 %> из <%= total %>
+  </p>
+
+  <fieldset>
+    <legend><%= question.text %></legend>
+
+    <form
+      hx-post="/quiz/play/<%= quiz.slug %>/answer"
+      hx-target="closest .window-body"
+      hx-swap="innerHTML"
+    >
+      <input type="hidden" name="questionIndex" value="<%= questionIndex %>" />
+      <input type="hidden" name="score" value="<%= score %>" />
+
+      <% question.options.forEach((option) => { %>
+        <div class="field-row">
+          <input
+            id="option-<%= option.id %>"
+            type="radio"
+            name="optionId"
+            value="<%= option.id %>"
+            required
+          />
+          <label for="option-<%= option.id %>"><%= option.text %></label>
+        </div>
+      <% }) %>
+
+      <button type="submit" style="margin-top: 8px;">
+        <%= questionIndex + 1 >= total ? 'Завершить' : 'Далее' %>
+      </button>
+    </form>
+  </fieldset>
+
+  <button
+    type="button"
+    style="margin-top: 12px;"
+    hx-get="/quiz/folder"
+    hx-target="closest .window-body"
+    hx-swap="innerHTML"
+  >
+    ← К списку квизов
+  </button>
+</div>

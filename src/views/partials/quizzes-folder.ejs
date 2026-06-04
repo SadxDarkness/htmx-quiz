@@ -1,0 +1,24 @@
+<div class="folder-view" style="height: 100%; overflow: auto;">
+  <p style="margin: 0 0 16px; font-weight: bold;">C:\Квизы</p>
+
+  <% if (!quizzes || quizzes.length === 0) { %>
+    <p>Папка пуста.</p>
+  <% } else { %>
+    <div class="folder-icons">
+      <% quizzes.forEach((quiz) => { %>
+        <div
+          class="shell-icon"
+          role="button"
+          tabindex="0"
+          hx-post="/window/open/quiz-session"
+          hx-vals='{"slug": "<%= quiz.slug %>"}'
+          hx-target="#desktop"
+          hx-swap="beforeend"
+        >
+          <img src="/images/icons/help-book.png" width="32" height="32" alt="" />
+          <span><%= quiz.title %></span>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

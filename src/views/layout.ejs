@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
 
   <link rel="stylesheet" href="https://unpkg.com/98.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
-  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="/vendor/htmx/htmx.min.js"></script>
 
   <style>
     body {
@@ -23,6 +22,16 @@
       background-image: url('/images/wallpaper.png');
       background-size: cover;
       background-position: center;
+      overflow: hidden;
+    }
+
+    .desktop-marquee {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px dotted #fff;
+      background: transparent;
+      pointer-events: none;
+      z-index: 90;
     }
 
     #taskbar {
@@ -34,47 +43,264 @@
       border-top: 2px solid #ffffff;
     }
 
+    #taskbar-start {
+      position: relative;
+    }
+
     #start-button {
       display: flex;
       align-items: center;
       gap: 4px;
+      min-height: 22px;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
       font-weight: bold;
       background: #c0c0c0;
       border-top: 2px solid #ffffff;
       border-left: 2px solid #ffffff;
       border-right: 2px solid #404040;
       border-bottom: 2px solid #404040;
-      padding: 2px 8px;
-      cursor: pointer;
+      padding: 2px 10px 2px 6px;
+      cursor: default;
     }
 
-    #start-button:active {
+    #start-button img {
+      width: 16px;
+      height: 16px;
+      image-rendering: pixelated;
+    }
+
+    #start-button:active,
+    #start-button.open {
       border-top: 2px solid #404040;
       border-left: 2px solid #404040;
       border-right: 2px solid #ffffff;
       border-bottom: 2px solid #ffffff;
+      padding: 3px 9px 1px 7px;
     }
 
     #clock {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 4px 8px;
-      background: #808080;
+      justify-content: center;
+      min-width: 52px;
+      padding: 4px 10px;
+      background: #c0c0c0;
       border-top: 2px solid #404040;
       border-left: 2px solid #404040;
       border-right: 2px solid #ffffff;
       border-bottom: 2px solid #ffffff;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
     }
 
     #clock-time {
-      font-family: 'Press Start 2P', cursive;
-      font-size: 14px;
+      line-height: 1;
     }
 
-    #clock-date {
-      font-family: 'Press Start 2P', cursive;
-      font-size: 8px;
+    #start-menu {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 0;
+      z-index: 10000;
+      background: #c0c0c0;
+      border: 1px solid #000;
+      border-top-color: #dfdfdf;
+      border-left-color: #dfdfdf;
+      box-shadow:
+        inset -1px -1px 0 #808080,
+        inset 1px 1px 0 #fff;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
+    }
+
+    #start-menu.open {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .start-menu-sidebar {
+      width: 28px;
+      margin: 2px 0 2px 2px;
+      background: linear-gradient(
+        to bottom,
+        #000080 0%,
+        #000080 60%,
+        #1084d0 85%,
+        #000080 100%
+      );
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .start-menu-brand {
+      display: block;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 1px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      padding-bottom: 8px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .start-menu-body {
+      padding: 2px;
+      min-width: 168px;
+    }
+
+    .start-menu-item {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 32px;
+      margin: 1px 0;
+      padding: 0 8px 0 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      font-family: inherit;
+      font-size: inherit;
+      text-align: left;
+      cursor: default;
+      color: #000;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .start-menu-item-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .start-menu-item-icon img {
+      width: 16px;
+      height: 16px;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    .start-menu-item-label {
+      pointer-events: none;
+    }
+
+    .start-menu-item:hover,
+    .start-menu-item:focus-visible {
+      background: #000080;
+      color: #fff;
+      outline: none;
+    }
+
+    .shell-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 76px;
+      padding: 2px;
+      margin: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      cursor: default;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
+      line-height: 1.2;
+      text-align: center;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+    }
+
+    .shell-icon img {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 4px;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    .shell-icon span {
+      display: block;
+      max-width: 72px;
+      word-wrap: break-word;
+      pointer-events: none;
+      padding: 1px 2px;
+    }
+
+    #desktop .shell-icon {
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* Win98: пунктир вокруг иконки + синяя плашка под подписью */
+    #desktop .shell-icon:hover,
+    #desktop .shell-icon:focus-visible {
+      outline: 1px dotted #fff;
+      outline-offset: -3px;
+    }
+
+    #desktop .shell-icon:hover span,
+    #desktop .shell-icon:focus-visible span {
+      background: #000080;
+      color: #fff;
+      text-shadow: none;
+    }
+
+    .window-body .shell-icon:hover,
+    .window-body .shell-icon:focus-visible {
+      outline: 1px dotted #000;
+      outline-offset: -3px;
+    }
+
+    .window-body .shell-icon:hover span,
+    .window-body .shell-icon:focus-visible span {
+      background: #000080;
+      color: #fff;
+    }
+
+    #desktop-icons {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .folder-view {
+      min-height: 100%;
+    }
+
+    .folder-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 28px;
+      align-content: flex-start;
+    }
+
+    .window-body .shell-icon {
+      color: #000;
+      text-shadow: none;
+    }
+
+    #desktop .window:not([data-maximized="true"]) .title-bar {
+      cursor: move;
+    }
+
+    #desktop .window .title-bar-controls,
+    #desktop .window .title-bar-controls button {
+      cursor: default;
     }
   </style>
 </head>
@@ -83,53 +309,145 @@
 
   <div id="desktop">
 
-    <div style="display: flex; gap: 8px; margin-bottom: 20px;">
-      <button 
+    <div id="desktop-icons">
+      <div
+        class="shell-icon"
+        role="button"
+        tabindex="0"
+        hx-post="/window/open/quizzes-folder"
+        hx-target="#desktop"
+        hx-swap="beforeend"
+      >
+        <img src="/images/icons/folder.png" width="32" height="32" alt="" />
+        <span>Квизы</span>
+      </div>
+
+      <div
+        class="shell-icon"
+        role="button"
+        tabindex="0"
         hx-post="/window/open/auth"
         hx-target="#desktop"
         hx-swap="beforeend"
       >
-        Open Auth
-      </button>
+        <img src="/images/icons/my-computer.png" width="32" height="32" alt="" />
+        <span>Вход</span>
+      </div>
 
-      <button 
-        hx-post="/window/open/quiz"
+      <div
+        class="shell-icon"
+        role="button"
+        tabindex="0"
+        hx-post="/window/open/settings"
         hx-target="#desktop"
         hx-swap="beforeend"
       >
-        Open Quiz
-      </button>
+        <img src="/images/icons/settings.png" width="32" height="32" alt="" />
+        <span>Настройки</span>
+      </div>
     </div>
 
   </div>
 
   <div id="taskbar">
-    <button id="start-button">
-      <span>Start</span>
-    </button>
+    <div id="taskbar-start">
+      <button id="start-button" type="button" aria-expanded="false" aria-controls="start-menu">
+        <img src="/images/icons/start.png" width="16" height="16" alt="" />
+        <span>Пуск</span>
+      </button>
+      <div id="start-menu" role="menu">
+        <div class="start-menu-sidebar" aria-hidden="true">
+          <span class="start-menu-brand">Windows&nbsp;98</span>
+        </div>
+        <div class="start-menu-body">
+          <button
+            type="button"
+            class="start-menu-item"
+            role="menuitem"
+            hx-post="/window/open/quizzes-folder"
+            hx-target="#desktop"
+            hx-swap="beforeend"
+          >
+            <span class="start-menu-item-icon">
+              <img src="/images/icons/folder.png" width="16" height="16" alt="" />
+            </span>
+            <span class="start-menu-item-label">Квизы</span>
+          </button>
+          <button
+            type="button"
+            class="start-menu-item"
+            role="menuitem"
+            hx-post="/window/open/auth"
+            hx-target="#desktop"
+            hx-swap="beforeend"
+          >
+            <span class="start-menu-item-icon">
+              <img src="/images/icons/my-computer.png" width="16" height="16" alt="" />
+            </span>
+            <span class="start-menu-item-label">Вход</span>
+          </button>
+          <button
+            type="button"
+            class="start-menu-item"
+            role="menuitem"
+            hx-post="/window/open/settings"
+            hx-target="#desktop"
+            hx-swap="beforeend"
+          >
+            <span class="start-menu-item-icon">
+              <img src="/images/icons/settings.png" width="16" height="16" alt="" />
+            </span>
+            <span class="start-menu-item-label">Настройки</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <div id="clock">
       <span id="clock-time"></span>
-      <span id="clock-date"></span>
     </div>
   </div>
 
   <script>
+    const startButton = document.getElementById('start-button');
+    const startMenu = document.getElementById('start-menu');
+
+    startButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = startMenu.classList.toggle('open');
+      startButton.classList.toggle('open', isOpen);
+      startButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', () => {
+      startMenu.classList.remove('open');
+      startButton.classList.remove('open');
+      startButton.setAttribute('aria-expanded', 'false');
+    });
+
+    startMenu.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (event.target.closest('.start-menu-item')) {
+        startMenu.classList.remove('open');
+        startButton.classList.remove('open');
+        startButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     function updateClock() {
       const now = new Date();
-      const day = String(now.getDate()).padStart(2, '0');
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const year = now.getFullYear();
       const hours = String(now.getHours()).padStart(2, '0');
       const minutes = String(now.getMinutes()).padStart(2, '0');
-      
+
       document.getElementById('clock-time').textContent = `${hours}:${minutes}`;
-      document.getElementById('clock-date').textContent = `${day}.${month}.${year}`;
     }
 
 updateClock();
       setInterval(updateClock, 60000);
   </script>
+  <script src="/js/window-drag.js"></script>
+  <script src="/js/desktop-marquee.js"></script>
+  <script src="/js/shell-sounds.js"></script>
 
 </body>
 </html>

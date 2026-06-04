@@ -2,29 +2,80 @@ const express = require('express');
 const router = express.Router();
 
 const windowService = require('../services/window.service');
+const quizService = require('../services/quiz.service');
+const { QUIZ_BACK } = require('../utils/htmx-response');
+
+const buildWindowContext = async (type, options) => {
+  if (type === 'quizzes-folder') {
+    return {
+      template: 'partials/quizzes-folder',
+      locals: { quizzes: await quizService.getAllQuizzes() },
+      openOptions: { title: 'Квизы' },
+    };
+  }
+
+  if (type === 'quiz-session') {
+    const session = await quizService.getQuizSessionLocals(options.slug);
+
+    if (!session.ok) {
+      return {
+        template: 'partials/shell-error',
+        locals: { error: session.error, ...QUIZ_BACK },
+        openOptions: { title: 'Ошибка' },
+      };
+    }
+
+    return {
+      template: 'partials/quiz-play',
+      locals: session.locals,
+      openOptions: { title: session.title },
+    };
+  }
+
+  const typeConfig = windowService.getWindowType(type);
+  if (!typeConfig) {
+    throw new Error(`Тип окна «${type}» не зарегистрирован`);
+  }
+
+  return {
+    template: typeConfig.template,
+    locals: { ...options },
+    openOptions: {},
+  };
+};
+
+const renderOpenErrorWindow = (res, type, message) => {
+  return res.render('partials/shell-error', { error: message }, (err, content) => {
+    if (err) {
+      return res.status(500).send('Ошибка сервера');
+    }
+
+    return windowService
+      .openWindow(type, { _content: content, title: 'Ошибка' })
+      .then((window) => res.render('partials/window-shell', { window }));
+  });
+};
 
 router.post('/open/:type', async (req, res) => {
   try {
     const { type } = req.params;
     const options = req.body || {};
 
-    const typeConfig = windowService.getWindowType(type);
-    if (!typeConfig) {
-      throw new Error(`Window type "${type}" not registered`);
-    }
+    const { template, locals, openOptions } = await buildWindowContext(type, options);
 
-    res.render(typeConfig.template, { ...options }, (err, content) => {
+    res.render(template, locals, (err, content) => {
       if (err) throw err;
 
-      windowService.openWindow(type, {
-        ...options,
-        _content: content
-      }).then(window => {
-        return res.render('partials/window-shell', { window });
-      });
+      windowService
+        .openWindow(type, {
+          ...options,
+          ...openOptions,
+          _content: content,
+        })
+        .then((window) => res.render('partials/window-shell', { window }));
     });
   } catch (error) {
-    return res.status(400).send(`Error: ${error.message}`);
+    return renderOpenErrorWindow(res, req.params.type, error.message);
   }
 });
 
@@ -36,13 +87,31 @@ router.post('/close/:id', (req, res) => {
   return res.send('');
 });
 
+router.post('/move/:id', (req, res) => {
+  const { id } = req.params;
+  const x = Number.parseInt(req.body.x, 10);
+  const y = Number.parseInt(req.body.y, 10);
+
+  if (Number.isNaN(x) || Number.isNaN(y)) {
+    return res.status(400).send('Некорректная позиция окна');
+  }
+
+  const window = windowService.moveWindow(id, x, y);
+
+  if (!window) {
+    return res.status(404).send('Окно не найдено');
+  }
+
+  return res.status(204).send('');
+});
+
 router.post('/focus/:id', (req, res) => {
   const { id } = req.params;
 
   const window = windowService.focusWindow(id);
 
   if (!window) {
-    return res.status(404).send('Window not found');
+    return res.status(404).send('Окно не найдено');
   }
 
   return res.render('partials/window-shell', { window });
@@ -54,7 +123,7 @@ router.post('/minimize/:id', (req, res) => {
   const window = windowService.minimizeWindow(id);
 
   if (!window) {
-    return res.status(404).send('Window not found');
+    return res.status(404).send('Окно не найдено');
   }
 
   return res.render('partials/window-shell', { window });
@@ -66,7 +135,7 @@ router.post('/maximize/:id', (req, res) => {
   const window = windowService.maximizeWindow(id);
 
   if (!window) {
-    return res.status(404).send('Window not found');
+    return res.status(404).send('Окно не найдено');
   }
 
   return res.render('partials/window-shell', { window });
@@ -78,7 +147,7 @@ router.post('/restore/:id', (req, res) => {
   const window = windowService.restoreWindow(id);
 
   if (!window) {
-    return res.status(404).send('Window not found');
+    return res.status(404).send('Окно не найдено');
   }
 
   return res.render('partials/window-shell', { window });

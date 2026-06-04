@@ -1,22 +1,31 @@
 <div
   id="<%= window.id %>"
   class="window"
+  data-maximized="<%= window.isMaximized ? 'true' : 'false' %>"
   style="
     position: absolute;
-    width: <%= window.size.width %>px;
-    left: <%= window.position.x %>px;
-    top: <%= window.position.y %>px;
     z-index: <%= window.zIndex %>;
     <% if (window.isMaximized) { %>
       width: calc(100% - 20px);
       height: calc(100% - 60px);
       left: 10px;
       top: 10px;
+    <% } else if (window.centered) { %>
+      width: <%= window.size.width %>px;
+      height: <%= window.size.height %>px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    <% } else { %>
+      width: <%= window.size.width %>px;
+      height: <%= window.size.height %>px;
+      left: <%= window.position.x %>px;
+      top: <%= window.position.y %>px;
     <% } %>
   "
   <% if (window.isMinimized) { %>hidden<% } %>
 >
-  <div class="title-bar">
+  <div class="title-bar" title="Перетащите для перемещения">
     <div class="title-bar-text"><%= window.title %></div>
     <div class="title-bar-controls" data-hx-root>
       <button type="button" aria-label="Minimize" hx-post="/window/minimize/<%= window.id %>" hx-target="#<%= window.id %>" hx-swap="outerHTML"></button>

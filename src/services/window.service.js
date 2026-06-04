@@ -10,7 +10,8 @@ const registerWindowType = (type, config) => {
     width: config.width || 400,
     height: config.height || 300,
     template: config.template,
-    loadContent: config.loadContent
+    loadContent: config.loadContent,
+    centered: config.centered === true,
   });
 };
 
@@ -30,10 +31,11 @@ const openWindow = async (type, options = {}) => {
     zIndex,
     isMinimized: false,
     isMaximized: false,
+    centered: options.centered ?? typeConfig.centered ?? false,
     position: { ...windowDefaults.position },
     size: { width: typeConfig.width, height: typeConfig.height },
     template: typeConfig.template,
-    content: options._content || null
+    content: options._content || null,
   };
 
   windows.set(id, window);
@@ -82,6 +84,18 @@ const restoreWindow = (id) => {
   return window;
 };
 
+const moveWindow = (id, x, y) => {
+  const window = windows.get(id);
+  if (!window || window.isMaximized) return null;
+
+  window.position.x = x;
+  window.position.y = y;
+  window.centered = false;
+  window.zIndex = getMaxZIndex(Object.fromEntries(windows)) + 1;
+
+  return window;
+};
+
 const getWindow = (id) => {
   return windows.get(id);
 };
@@ -106,6 +120,7 @@ module.exports = {
   minimizeWindow,
   maximizeWindow,
   restoreWindow,
+  moveWindow,
   getWindow,
   getAllWindows,
   getActiveWindows,

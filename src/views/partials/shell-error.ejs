@@ -1,0 +1,16 @@
+<div class="shell-error">
+  <div class="status-bar">
+    <p class="status-bar-field"><%= error %></p>
+  </div>
+  <% if (typeof backHref !== 'undefined' && backHref) { %>
+    <button
+      type="button"
+      style="margin-top: 12px;"
+      hx-get="<%= backHref %>"
+      hx-target="closest .window-body"
+      hx-swap="innerHTML"
+    >
+      <%= typeof backLabel !== 'undefined' && backLabel ? backLabel : '← Назад' %>
+    </button>
+  <% } %>
+</div>

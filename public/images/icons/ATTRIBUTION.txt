@@ -1,0 +1,8 @@
+Desktop icons extracted from alexh/vintage-icons (MIT License).
+https://github.com/alexh/vintage-icons
+
+- my-computer.png — computer_explorer_0
+- folder.png — directory_closed_0
+- help-book.png — help_book_small_0
+- settings.png — settings_gear_0
+- start.png — windows_button_0

@@ -1,4 +1,5 @@
 const authService = require('../services/auth.service');
+const { renderError } = require('../utils/htmx-response');
 
 
 const getAuthWindow = (req, res) => {
@@ -9,8 +10,9 @@ const register = async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    return res.status(400).render('partials/auth-error', {
-      error: 'Email и пароль обязательны'
+    return renderError(res, {
+      error: 'Email и пароль обязательны',
+      status: 400,
     });
   }
 
@@ -23,8 +25,9 @@ const register = async (req, res) => {
 
   } catch (error) {
     console.error('Register error:', error.message);
-    return res.status(400).render('partials/auth-error', {
-      error: 'Не удалось зарегистрировать. Попробуйте позже.'
+    return renderError(res, {
+      error: 'Не удалось зарегистрировать. Попробуйте позже.',
+      status: 400,
     });
   }
 };
@@ -33,8 +36,9 @@ const login = async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    return res.status(400).render('partials/auth-error', {
-      error: 'Email и пароль обязательны'
+    return renderError(res, {
+      error: 'Email и пароль обязательны',
+      status: 400,
     });
   }
 
@@ -51,9 +55,7 @@ const login = async (req, res) => {
 
   } catch (error) {
     console.error('Login error:', error.message);
-    return res.status(200).render('partials/auth-error', {
-      error: 'Неверный email или пароль'
-    });
+    return renderError(res, { error: 'Неверный email или пароль' });
   }
 };
 
