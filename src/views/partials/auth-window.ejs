@@ -1,11 +1,15 @@
-<div id="auth-result" style="margin-bottom: 16px;"></div>
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="status-bar" style="margin-bottom: 16px;">
+    <p class="status-bar-field"><%= error %></p>
+  </div>
+<% } %>
 
 <fieldset style="margin-bottom: 16px;">
   <legend>Login</legend>
 
   <form
     hx-post="/auth/login"
-    hx-target="#auth-result"
+    hx-target="closest .window-body"
     hx-swap="innerHTML"
   >
     <div style="margin-bottom: 8px;">
@@ -39,7 +43,7 @@
 
   <form
     hx-post="/auth/register"
-    hx-target="#auth-result"
+    hx-target="closest .window-body"
     hx-swap="innerHTML"
   >
     <div style="margin-bottom: 8px;">

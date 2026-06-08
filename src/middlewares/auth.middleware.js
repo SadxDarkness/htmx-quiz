@@ -1,26 +1,14 @@
-const { verifyJWT } = require('../utils/jwt');
+const { getUserIdFromRequest } = require('../utils/auth');
 
 const authMiddleware = (req, res, next) => {
-  const token = req.cookies?.token;
+  const userId = getUserIdFromRequest(req);
 
-  if (!token) {
+  if (!userId) {
     return res.status(401).render('partials/auth-window');
   }
 
-  try {
-    const decoded = verifyJWT(token);
-
-    if (!decoded.userId) {
-      throw new Error();
-    }
-
-    req.userId = decoded.userId;
-
-    next();
-
-  } catch (error) {
-    return res.status(401).render('partials/auth-window');
-  }
+  req.userId = userId;
+  next();
 };
 
 module.exports = authMiddleware;

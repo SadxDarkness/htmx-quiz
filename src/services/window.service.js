@@ -21,7 +21,7 @@ const openWindow = async (type, options = {}) => {
     throw new Error(`Window type "${type}" not registered`);
   }
 
-  const id = generateWindowId(type);
+  const id = options.id || generateWindowId(type);
   const zIndex = getMaxZIndex(Object.fromEntries(windows)) + 1;
 
   const window = {

@@ -1,0 +1,30 @@
+<%
+  const icons = {
+    'quizzes-folder': 'folder.png',
+    profile: 'my-computer.png',
+    settings: 'settings.png',
+    'recycle-bin': 'recycle-bin.png',
+    'quiz-session': 'help-book.png',
+    'error-dialog': 'error.png',
+    minesweeper: 'minesweeper.png',
+  };
+%>
+
+<% windows.forEach((window) => { %>
+  <button
+    type="button"
+    class="taskbar-window-btn<%= window.id === activeId ? ' active' : '' %><%= window.isMinimized ? ' minimized' : '' %>"
+    title="<%= window.title %>"
+    hx-post="/window/taskbar/<%= window.id %>"
+    hx-target="#<%= window.id %>"
+    hx-swap="outerHTML"
+  >
+    <img
+      src="/images/icons/<%= icons[window.type] || 'folder.png' %>"
+      width="16"
+      height="16"
+      alt=""
+    />
+    <span class="taskbar-window-label"><%= window.title %></span>
+  </button>
+<% }) %>

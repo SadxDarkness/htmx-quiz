@@ -3,14 +3,37 @@ const router = express.Router();
 
 const windowService = require('../services/window.service');
 const quizService = require('../services/quiz.service');
+const recycleBinService = require('../services/recycle-bin.service');
+const profileController = require('../controllers/profile.controller');
 const { QUIZ_BACK } = require('../utils/htmx-response');
+const { renderWindowResponse, renderTaskbarOnly } = require('../utils/taskbar-response');
 
-const buildWindowContext = async (type, options) => {
+const buildWindowContext = async (type, options, req) => {
   if (type === 'quizzes-folder') {
     return {
       template: 'partials/quizzes-folder',
       locals: { quizzes: await quizService.getAllQuizzes() },
       openOptions: { title: 'Квизы' },
+    };
+  }
+
+  if (type === 'recycle-bin') {
+    const result = recycleBinService.getFolderView('/');
+
+    return {
+      template: 'partials/recycle-bin',
+      locals: { folder: result.folder },
+      openOptions: { title: 'Корзина' },
+    };
+  }
+
+  if (type === 'profile') {
+    const { template, locals } = await profileController.getProfileLocals(req);
+
+    return {
+      template,
+      locals,
+      openOptions: { title: 'Профиль' },
     };
   }
 
@@ -52,7 +75,7 @@ const renderOpenErrorWindow = (res, type, message) => {
 
     return windowService
       .openWindow(type, { _content: content, title: 'Ошибка' })
-      .then((window) => res.render('partials/window-shell', { window }));
+      .then((window) => renderWindowResponse(res, window));
   });
 };
 
@@ -61,7 +84,7 @@ router.post('/open/:type', async (req, res) => {
     const { type } = req.params;
     const options = req.body || {};
 
-    const { template, locals, openOptions } = await buildWindowContext(type, options);
+    const { template, locals, openOptions } = await buildWindowContext(type, options, req);
 
     res.render(template, locals, (err, content) => {
       if (err) throw err;
@@ -72,7 +95,7 @@ router.post('/open/:type', async (req, res) => {
           ...openOptions,
           _content: content,
         })
-        .then((window) => res.render('partials/window-shell', { window }));
+        .then((window) => renderWindowResponse(res, window));
     });
   } catch (error) {
     return renderOpenErrorWindow(res, req.params.type, error.message);
@@ -84,7 +107,7 @@ router.post('/close/:id', (req, res) => {
 
   windowService.closeWindow(id);
 
-  return res.send('');
+  return renderTaskbarOnly(res);
 });
 
 router.post('/move/:id', (req, res) => {
@@ -114,7 +137,7 @@ router.post('/focus/:id', (req, res) => {
     return res.status(404).send('Окно не найдено');
   }
 
-  return res.render('partials/window-shell', { window });
+  return renderWindowResponse(res, window);
 });
 
 router.post('/minimize/:id', (req, res) => {
@@ -126,7 +149,7 @@ router.post('/minimize/:id', (req, res) => {
     return res.status(404).send('Окно не найдено');
   }
 
-  return res.render('partials/window-shell', { window });
+  return renderWindowResponse(res, window);
 });
 
 router.post('/maximize/:id', (req, res) => {
@@ -138,7 +161,7 @@ router.post('/maximize/:id', (req, res) => {
     return res.status(404).send('Окно не найдено');
   }
 
-  return res.render('partials/window-shell', { window });
+  return renderWindowResponse(res, window);
 });
 
 router.post('/restore/:id', (req, res) => {
@@ -150,7 +173,33 @@ router.post('/restore/:id', (req, res) => {
     return res.status(404).send('Окно не найдено');
   }
 
-  return res.render('partials/window-shell', { window });
+  return renderWindowResponse(res, window);
+});
+
+router.post('/taskbar/:id', (req, res) => {
+  const { id } = req.params;
+  const window = windowService.getWindow(id);
+
+  if (!window) {
+    return res.status(404).send('Окно не найдено');
+  }
+
+  const visible = windowService.getActiveWindows();
+  const topWindow = visible[visible.length - 1];
+  const isTop = topWindow?.id === id;
+
+  if (window.isMinimized) {
+    windowService.restoreWindow(id);
+    windowService.focusWindow(id);
+  } else if (isTop) {
+    windowService.minimizeWindow(id);
+  } else {
+    windowService.focusWindow(id);
+  }
+
+  const updated = windowService.getWindow(id);
+
+  return renderWindowResponse(res, updated);
 });
 
 router.get('/state', (req, res) => {

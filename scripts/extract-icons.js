@@ -12,7 +12,13 @@ const ICONS = {
   directory_closed_0: 'folder.png',
   help_book_small_0: 'help-book.png',
   settings_gear_0: 'settings.png',
-  windows_button_0: 'start.png',
+  windows_button_1: 'start.png',
+  recycle_bin_full_0: 'recycle-bin.png',
+  notepad_file_0: 'text-file.png',
+  script_file_teal_0: 'script-file.png',
+  executable_0: 'executable.png',
+  msg_error_0: 'error.png',
+  minesweeper_0: 'minesweeper.png',
 };
 
 if (!fs.existsSync(META)) {

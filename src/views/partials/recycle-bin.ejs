@@ -1,0 +1,44 @@
+<div class="folder-view" style="height: 100%; overflow: auto;">
+  <p style="margin: 0 0 16px; font-weight: bold;">
+  <% if (folder.parent) { %>
+    <button
+      type="button"
+      style="margin-right: 8px; font-size: 11px;"
+      hx-get="/recycle-bin/browse?path=<%= encodeURIComponent(folder.parent.slice(1)) %>"
+      hx-target="closest .window-body"
+      hx-swap="innerHTML"
+    >
+      ↑
+    </button>
+  <% } %>
+    C:\Корзина<% if (folder.path !== '/') { %>\<%= folder.label %><% } %>
+  </p>
+
+  <% if (!folder.items.length) { %>
+    <p>Папка пуста.</p>
+  <% } else { %>
+    <div class="folder-icons">
+      <% folder.items.forEach((item) => { %>
+        <% const icon =
+          item.type === 'folder'
+            ? 'folder.png'
+            : item.kind === 'script'
+              ? 'script-file.png'
+              : item.kind === 'error'
+                ? 'executable.png'
+                : 'text-file.png'; %>
+        <div
+          class="shell-icon"
+          role="button"
+          tabindex="0"
+          hx-get="/recycle-bin/open?id=<%= encodeURIComponent(item.id) %>&path=<%= encodeURIComponent(folder.path.slice(1)) %>"
+          hx-target="<%= item.kind === 'error' ? '#desktop' : 'closest .window-body' %>"
+          hx-swap="<%= item.kind === 'error' ? 'beforeend' : 'innerHTML' %>"
+        >
+          <img src="/images/icons/<%= icon %>" width="32" height="32" alt="" />
+          <span><%= item.name %></span>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

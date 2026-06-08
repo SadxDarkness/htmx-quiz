@@ -1,0 +1,76 @@
+<div class="profile-panel">
+  <fieldset>
+    <legend>Аккаунт</legend>
+    <p style="margin: 0 0 4px; font-size: 12px;"><strong><%= user.email %></strong></p>
+    <p style="margin: 0; font-size: 12px; color: #444;">
+      С нами с <%= new Date(user.createdAt).toLocaleDateString('ru-RU') %>
+    </p>
+  </fieldset>
+
+  <fieldset style="margin-top: 16px;">
+    <legend>Сводка</legend>
+    <p style="margin: 0 0 4px; font-size: 12px;">
+      Пройдено квизов: <strong><%= stats.completedCount %></strong>
+    </p>
+    <p style="margin: 0 0 4px; font-size: 12px;">
+      Всего попыток: <strong><%= stats.totalAttempts %></strong>
+    </p>
+    <p style="margin: 0; font-size: 12px;">
+      Средний лучший результат:
+      <strong><%= stats.completedCount ? stats.avgPercent + '%' : '—' %></strong>
+    </p>
+  </fieldset>
+
+  <fieldset class="profile-history" style="margin-top: 16px;">
+    <legend>История прохождений</legend>
+
+    <div class="profile-history-scroll">
+      <% if (!stats.quizzes.length) { %>
+        <p style="margin: 0; font-size: 12px;">
+          Вы ещё не проходили квизы. Результаты сохраняются после входа в аккаунт.
+        </p>
+      <% } else { %>
+        <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 4px 8px 4px 4px;">Квиз</th>
+              <th style="text-align: right; padding: 4px;">Лучший</th>
+              <th style="text-align: right; padding: 4px 4px 4px 8px;">Попыток</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stats.quizzes.forEach((quiz) => { %>
+              <tr>
+                <td style="padding: 4px 8px 4px 4px;">
+                  <%= quiz.title %>
+                  <br />
+                  <span style="color: #444; font-size: 11px;">
+                    <%= new Date(quiz.lastAttemptAt).toLocaleDateString('ru-RU') %>
+                  </span>
+                </td>
+                <td style="text-align: right; padding: 4px;">
+                  <%= quiz.bestScore %>/<%= quiz.bestTotal %>
+                  (<%= quiz.bestPercent %>%)
+                </td>
+                <td style="text-align: right; padding: 4px 4px 4px 8px;">
+                  <%= quiz.attempts %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </fieldset>
+
+  <button
+    type="button"
+    class="profile-logout"
+    style="margin-top: 16px;"
+    hx-post="/auth/logout"
+    hx-target="closest .window-body"
+    hx-swap="innerHTML"
+  >
+    Выйти
+  </button>
+</div>

@@ -13,19 +13,35 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  password     String
+  createdAt    DateTime      @default(now())
+  quizAttempts QuizAttempt[]
 }
 
 model Quiz {
-  id          Int        @id @default(autoincrement())
-  slug        String     @unique
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique
   title       String
   description String?
   questions   Question[]
-  createdAt   DateTime   @default(now())
+  attempts    QuizAttempt[]
+  createdAt   DateTime      @default(now())
+}
+
+model QuizAttempt {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizId    Int
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([quizId])
 }
 
 model Question {

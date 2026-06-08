@@ -2,14 +2,14 @@ const express = require('express');
 const router = express.Router();
 
 const authController = require('../controllers/auth.controller');
+const profileController = require('../controllers/profile.controller');
 
-// окно (HTMX)
-router.get('/window', authController.getAuthWindow);
+router.get('/profile', profileController.renderProfile);
 
-// логин
 router.post('/login', authController.login);
 
-// регистрация
 router.post('/register', authController.register);
+
+router.post('/logout', authController.logout);
 
 module.exports = router;

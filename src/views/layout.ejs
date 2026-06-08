@@ -36,8 +36,8 @@
 
     #taskbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 4px;
       padding: 4px 8px;
       background: #808080;
       border-top: 2px solid #ffffff;
@@ -45,6 +45,63 @@
 
     #taskbar-start {
       position: relative;
+      flex-shrink: 0;
+    }
+
+    #taskbar-windows {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+      padding: 0 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .taskbar-window-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 168px;
+      min-height: 22px;
+      padding: 2px 8px 2px 6px;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      background: #c0c0c0;
+      font-family: "MS Sans Serif", Tahoma, sans-serif;
+      font-size: 11px;
+      color: #000;
+      cursor: default;
+      flex-shrink: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .taskbar-window-btn img {
+      width: 16px;
+      height: 16px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .taskbar-window-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .taskbar-window-btn.active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 3px 7px 1px 7px;
+      font-weight: bold;
     }
 
     #start-button {
@@ -83,6 +140,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      margin-left: auto;
       min-width: 52px;
       padding: 4px 10px;
       background: #c0c0c0;
@@ -278,6 +337,12 @@
       align-items: flex-start;
     }
 
+    #desktop-recycle-bin {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+    }
+
     .folder-view {
       min-height: 100%;
     }
@@ -292,6 +357,51 @@
     .window-body .shell-icon {
       color: #000;
       text-shadow: none;
+    }
+
+    #desktop .window .window-body:has(.profile-panel) {
+      overflow: hidden;
+      height: calc(100% - 31px);
+      box-sizing: border-box;
+    }
+
+    #desktop .window .window-body:has(.minesweeper-root) {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: auto;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .profile-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      box-sizing: border-box;
+    }
+
+    .profile-panel > fieldset:not(.profile-history) {
+      flex-shrink: 0;
+    }
+
+    .profile-panel > .profile-logout {
+      flex-shrink: 0;
+    }
+
+    .profile-history {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .profile-history-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     #desktop .window:not([data-maximized="true"]) .title-bar {
@@ -326,12 +436,12 @@
         class="shell-icon"
         role="button"
         tabindex="0"
-        hx-post="/window/open/auth"
+        hx-post="/window/open/profile"
         hx-target="#desktop"
         hx-swap="beforeend"
       >
         <img src="/images/icons/my-computer.png" width="32" height="32" alt="" />
-        <span>Вход</span>
+        <span>Профиль</span>
       </div>
 
       <div
@@ -345,6 +455,19 @@
         <img src="/images/icons/settings.png" width="32" height="32" alt="" />
         <span>Настройки</span>
       </div>
+    </div>
+
+    <div
+      id="desktop-recycle-bin"
+      class="shell-icon"
+      role="button"
+      tabindex="0"
+      hx-post="/window/open/recycle-bin"
+      hx-target="#desktop"
+      hx-swap="beforeend"
+    >
+      <img src="/images/icons/recycle-bin.png" width="32" height="32" alt="" />
+      <span>Корзина</span>
     </div>
 
   </div>
@@ -377,14 +500,14 @@
             type="button"
             class="start-menu-item"
             role="menuitem"
-            hx-post="/window/open/auth"
+            hx-post="/window/open/profile"
             hx-target="#desktop"
             hx-swap="beforeend"
           >
             <span class="start-menu-item-icon">
               <img src="/images/icons/my-computer.png" width="16" height="16" alt="" />
             </span>
-            <span class="start-menu-item-label">Вход</span>
+            <span class="start-menu-item-label">Профиль</span>
           </button>
           <button
             type="button"
@@ -399,9 +522,24 @@
             </span>
             <span class="start-menu-item-label">Настройки</span>
           </button>
+          <button
+            type="button"
+            class="start-menu-item"
+            role="menuitem"
+            hx-post="/window/open/minesweeper"
+            hx-target="#desktop"
+            hx-swap="beforeend"
+          >
+            <span class="start-menu-item-icon">
+              <img src="/images/icons/minesweeper.png" width="16" height="16" alt="" />
+            </span>
+            <span class="start-menu-item-label">Сапёр</span>
+          </button>
         </div>
       </div>
     </div>
+
+    <div id="taskbar-windows" aria-label="Открытые окна"></div>
 
     <div id="clock">
       <span id="clock-time"></span>
@@ -447,6 +585,7 @@ updateClock();
   </script>
   <script src="/js/window-drag.js"></script>
   <script src="/js/desktop-marquee.js"></script>
+  <script src="/js/minesweeper.js"></script>
   <script src="/js/shell-sounds.js"></script>
 
 </body>

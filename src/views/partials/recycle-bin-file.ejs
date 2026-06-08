@@ -1,0 +1,20 @@
+<div class="recycle-bin-file" style="height: 100%; display: flex; flex-direction: column;">
+  <p style="margin: 0 0 8px; font-weight: bold; font-size: 12px;">
+    <%= item.name %>
+  </p>
+
+  <textarea
+    readonly
+    style="flex: 1; width: 100%; min-height: 200px; font-family: 'Courier New', monospace; font-size: 12px; resize: none;"
+  ><%= item.content %></textarea>
+
+  <button
+    type="button"
+    style="margin-top: 12px; align-self: flex-start;"
+    hx-get="/recycle-bin/browse?path=<%= encodeURIComponent(folderPath) %>"
+    hx-target="closest .window-body"
+    hx-swap="innerHTML"
+  >
+    ← Назад
+  </button>
+</div>

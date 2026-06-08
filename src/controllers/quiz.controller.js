@@ -1,4 +1,6 @@
 const quizService = require('../services/quiz.service');
+const profileService = require('../services/profile.service');
+const { getUserIdFromRequest } = require('../utils/auth');
 const { renderQuizError } = require('../utils/htmx-response');
 
 const renderFolder = async (req, res) => {
@@ -46,10 +48,18 @@ const submitAnswer = async (req, res) => {
   const newScore = currentScore + (isCorrect ? 1 : 0);
 
   if (qIndex >= quiz.questions.length - 1) {
+    const userId = getUserIdFromRequest(req);
+    const total = quiz.questions.length;
+
+    if (userId) {
+      await profileService.saveQuizAttempt(userId, quiz.id, newScore, total);
+    }
+
     return res.status(200).render('partials/quiz-result', {
       quiz,
       score: newScore,
-      total: quiz.questions.length,
+      total,
+      saved: Boolean(userId),
     });
   }
 

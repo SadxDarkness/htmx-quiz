@@ -35,6 +35,33 @@ const quizzes = [
           { text: 'Версию Node.js', isCorrect: false },
         ],
       },
+      {
+        text: 'Какой метод обычно используют для отправки данных на сервер?',
+        order: 4,
+        options: [
+          { text: 'POST', isCorrect: true },
+          { text: 'GET', isCorrect: false },
+          { text: 'HEAD', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Код 500 означает…',
+        order: 5,
+        options: [
+          { text: 'Ошибку на стороне сервера', isCorrect: true },
+          { text: 'Успешный ответ', isCorrect: false },
+          { text: 'Редирект', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Заголовок Authorization используют для…',
+        order: 6,
+        options: [
+          { text: 'Передачи учётных данных или токена', isCorrect: true },
+          { text: 'Указания кодировки страницы', isCorrect: false },
+          { text: 'Кэширования ответа', isCorrect: false },
+        ],
+      },
     ],
   },
   {
@@ -58,6 +85,42 @@ const quizzes = [
           { text: 'На удалённый репозиторий', isCorrect: true },
           { text: 'Только в stash', isCorrect: false },
           { text: 'В .gitignore', isCorrect: false },
+        ],
+      },
+      {
+        text: 'git add добавляет изменения…',
+        order: 3,
+        options: [
+          { text: 'В индекс (staging area)', isCorrect: true },
+          { text: 'Сразу в удалённый репозиторий', isCorrect: false },
+          { text: 'В .gitignore', isCorrect: false },
+        ],
+      },
+      {
+        text: 'git status показывает…',
+        order: 4,
+        options: [
+          { text: 'Состояние рабочей директории и индекса', isCorrect: true },
+          { text: 'Историю всех коммитов', isCorrect: false },
+          { text: 'Список удалённых веток', isCorrect: false },
+        ],
+      },
+      {
+        text: 'git branch без аргументов показывает…',
+        order: 5,
+        options: [
+          { text: 'Список локальных веток', isCorrect: true },
+          { text: 'Только текущую ветку', isCorrect: false },
+          { text: 'Удалённые теги', isCorrect: false },
+        ],
+      },
+      {
+        text: 'git pull по сути выполняет…',
+        order: 6,
+        options: [
+          { text: 'git fetch и слияние изменений', isCorrect: true },
+          { text: 'Только git push', isCorrect: false },
+          { text: 'Удаление локальной ветки', isCorrect: false },
         ],
       },
     ],
@@ -94,6 +157,33 @@ const quizzes = [
           { text: 'name="menu"', isCorrect: false },
         ],
       },
+      {
+        text: 'Селектор #header выбирает элемент с…',
+        order: 4,
+        options: [
+          { text: 'id="header"', isCorrect: true },
+          { text: 'class="header"', isCorrect: false },
+          { text: 'name="header"', isCorrect: false },
+        ],
+      },
+      {
+        text: 'В блочной модели CSS padding — это…',
+        order: 5,
+        options: [
+          { text: 'Внутренний отступ между содержимым и границей', isCorrect: true },
+          { text: 'Внешний отступ за границей', isCorrect: false },
+          { text: 'Толщина линии границы', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Медиа-запрос @media используют для…',
+        order: 6,
+        options: [
+          { text: 'Адаптивных стилей под размер экрана', isCorrect: true },
+          { text: 'Подключения JavaScript', isCorrect: false },
+          { text: 'Импорта шрифтов', isCorrect: false },
+        ],
+      },
     ],
   },
   {
@@ -126,6 +216,33 @@ const quizzes = [
           { text: 'Первый подходящий элемент', isCorrect: true },
           { text: 'Массив всех элементов', isCorrect: false },
           { text: 'Только id', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Оператор === сравнивает значения…',
+        order: 4,
+        options: [
+          { text: 'С учётом типа', isCorrect: true },
+          { text: 'Без учёта типа', isCorrect: false },
+          { text: 'Только строки', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Стрелочная функция записывается как…',
+        order: 5,
+        options: [
+          { text: '() => {}', isCorrect: true },
+          { text: 'function => ()', isCorrect: false },
+          { text: 'fn :: ()', isCorrect: false },
+        ],
+      },
+      {
+        text: 'JSON.parse() преобразует строку…',
+        order: 6,
+        options: [
+          { text: 'В JavaScript-объект или массив', isCorrect: true },
+          { text: 'В HTML-элемент', isCorrect: false },
+          { text: 'В булево значение', isCorrect: false },
         ],
       },
     ],
@@ -162,6 +279,33 @@ const quizzes = [
           { text: 'Лог-файлов', isCorrect: false },
         ],
       },
+      {
+        text: 'ORDER BY в запросе задаёт…',
+        order: 4,
+        options: [
+          { text: 'Порядок сортировки результатов', isCorrect: true },
+          { text: 'Условие фильтрации', isCorrect: false },
+          { text: 'Имя таблицы', isCorrect: false },
+        ],
+      },
+      {
+        text: 'PRIMARY KEY гарантирует…',
+        order: 5,
+        options: [
+          { text: 'Уникальность строки в таблице', isCorrect: true },
+          { text: 'Сортировку по алфавиту', isCorrect: false },
+          { text: 'Шифрование данных', isCorrect: false },
+        ],
+      },
+      {
+        text: 'INSERT INTO добавляет…',
+        order: 6,
+        options: [
+          { text: 'Новые строки в таблицу', isCorrect: true },
+          { text: 'Новую таблицу в базу', isCorrect: false },
+          { text: 'Индекс к колонке', isCorrect: false },
+        ],
+      },
     ],
   },
   {
@@ -194,6 +338,33 @@ const quizzes = [
           { text: 'Шаги сборки образа', isCorrect: true },
           { text: 'Логи контейнера', isCorrect: false },
           { text: 'Права пользователя Linux', isCorrect: false },
+        ],
+      },
+      {
+        text: 'docker run создаёт и…',
+        order: 4,
+        options: [
+          { text: 'Запускает контейнер из образа', isCorrect: true },
+          { text: 'Удаляет образ', isCorrect: false },
+          { text: 'Публикует образ в registry', isCorrect: false },
+        ],
+      },
+      {
+        text: 'docker build используют для…',
+        order: 5,
+        options: [
+          { text: 'Сборки образа по Dockerfile', isCorrect: true },
+          { text: 'Остановки контейнера', isCorrect: false },
+          { text: 'Просмотра логов', isCorrect: false },
+        ],
+      },
+      {
+        text: 'Docker volume нужен для…',
+        order: 6,
+        options: [
+          { text: 'Сохранения данных между перезапусками контейнера', isCorrect: true },
+          { text: 'Ускорения сборки образа', isCorrect: false },
+          { text: 'Шифрования сетевого трафика', isCorrect: false },
         ],
       },
     ],
@@ -230,33 +401,72 @@ const quizzes = [
           { text: 'Шлюз провайдера', isCorrect: false },
         ],
       },
+      {
+        text: 'Порт 80 обычно используется для…',
+        order: 4,
+        options: [
+          { text: 'HTTP', isCorrect: true },
+          { text: 'HTTPS', isCorrect: false },
+          { text: 'SMTP', isCorrect: false },
+        ],
+      },
+      {
+        text: 'IP-адрес — это…',
+        order: 5,
+        options: [
+          { text: 'Числовой идентификатор узла в сети', isCorrect: true },
+          { text: 'Имя домена второго уровня', isCorrect: false },
+          { text: 'MAC-адрес сетевой карты', isCorrect: false },
+        ],
+      },
+      {
+        text: 'HTTPS отличается от HTTP тем, что…',
+        order: 6,
+        options: [
+          { text: 'Шифрует трафик с помощью TLS', isCorrect: true },
+          { text: 'Работает только на порту 80', isCorrect: false },
+          { text: 'Не использует TCP', isCorrect: false },
+        ],
+      },
     ],
   },
 ];
+
+const createQuestions = (questions) =>
+  questions.map((question) => {
+    const { options, ...questionData } = question;
+    return {
+      ...questionData,
+      options: { create: options },
+    };
+  });
 
 async function main() {
   for (const quiz of quizzes) {
     const { questions, ...quizData } = quiz;
 
-    await prisma.quiz.upsert({
+    const existing = await prisma.quiz.findUnique({
       where: { slug: quizData.slug },
-      update: {
-        title: quizData.title,
-        description: quizData.description,
-      },
-      create: {
-        ...quizData,
-        questions: {
-          create: questions.map((question) => {
-            const { options, ...questionData } = question;
-            return {
-              ...questionData,
-              options: { create: options },
-            };
-          }),
-        },
-      },
     });
+
+    if (existing) {
+      await prisma.question.deleteMany({ where: { quizId: existing.id } });
+      await prisma.quiz.update({
+        where: { id: existing.id },
+        data: {
+          title: quizData.title,
+          description: quizData.description,
+          questions: { create: createQuestions(questions) },
+        },
+      });
+    } else {
+      await prisma.quiz.create({
+        data: {
+          ...quizData,
+          questions: { create: createQuestions(questions) },
+        },
+      });
+    }
   }
 }
 

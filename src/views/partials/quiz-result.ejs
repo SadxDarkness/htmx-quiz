@@ -6,7 +6,16 @@
       Правильных ответов: <strong><%= score %></strong> из <strong><%= total %></strong>
     </p>
     <% const percent = Math.round((score / total) * 100); %>
-    <p style="margin: 0;"><%= percent %>%</p>
+    <p style="margin: 0 0 8px;"><%= percent %>%</p>
+    <% if (typeof saved !== 'undefined' && saved) { %>
+      <p style="margin: 0; font-size: 11px; color: #444;">
+        Результат сохранён в профиле.
+      </p>
+    <% } else if (typeof saved !== 'undefined' && !saved) { %>
+      <p style="margin: 0; font-size: 11px; color: #444;">
+        Войдите в профиль, чтобы сохранять результаты.
+      </p>
+    <% } %>
   </fieldset>
 
   <div style="margin-top: 12px; display: flex; gap: 8px;">

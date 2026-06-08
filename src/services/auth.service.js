@@ -24,9 +24,10 @@ const login = async (email, password) => {
   return {
     user: {
       id: user.id,
-      email: user.email
+      email: user.email,
+      createdAt: user.createdAt,
     },
-    token
+    token,
   };
 };
 
